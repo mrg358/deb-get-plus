@@ -7,6 +7,6 @@ SUMMARY="A terminal user interface (TUI) for Proxmox VE"
 get_github_releases "devnullvoid/pvetui" "latest"
 
 if [ "${ACTION}" != "prettylist" ]; then
-    URL=$(grep -m 1 "browser_download_url.*\.deb" "${CACHE_FILE}" | cut -d '"' -f 4)
+    URL=$(grep -m 1 "browser_download_url.*${HOST_ARCH}\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
     VERSION_PUBLISHED=$(echo "${URL}" | cut -d '/' -f 8 | sed 's/v//')
 fi

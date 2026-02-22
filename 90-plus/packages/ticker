@@ -1,0 +1,12 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+PRETTY_NAME="Ticker"
+WEBSITE="https://github.com/achannarasappa/ticker"
+SUMMARY="Track stocks, crypto, and derivatives prices and positions in real time from your terminal"
+
+get_github_releases "achannarasappa/ticker" "latest"
+
+if [ "${ACTION}" != "prettylist" ]; then
+    URL=$(grep -m 1 "browser_download_url.*${HOST_ARCH}\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | cut -d '/' -f 8 | sed 's/v//')
+fi
